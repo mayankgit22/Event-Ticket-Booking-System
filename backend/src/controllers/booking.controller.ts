@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { AppError } from '../errors/AppError';
+import { getAuthenticatedUser } from '../middlewares/auth.middleware';
 import { BookingService } from '../services/booking.service';
 import { AddSeatsInput, BookTicketsInput } from '../validators/booking.validator';
 
@@ -8,12 +8,10 @@ export class BookingController {
 
   bookTickets = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new AppError('Authentication required', 401);
-      }
+      const user = getAuthenticatedUser(req);
       const { tickets } = req.body as BookTicketsInput;
       const booking = await this.bookingService.bookTickets(
-        req.user.id,
+        user.id,
         String(req.params.id),
         tickets,
       );
@@ -35,10 +33,8 @@ export class BookingController {
 
   getMyBookings = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new AppError('Authentication required', 401);
-      }
-      const bookings = await this.bookingService.getUserBookings(req.user.id);
+      const user = getAuthenticatedUser(req);
+      const bookings = await this.bookingService.getUserBookings(user.id);
       res.status(200).json({ bookings });
     } catch (error) {
       next(error);
@@ -47,10 +43,8 @@ export class BookingController {
 
   cancelBooking = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new AppError('Authentication required', 401);
-      }
-      const booking = await this.bookingService.cancelBooking(String(req.params.id), req.user.id);
+      const user = getAuthenticatedUser(req);
+      const booking = await this.bookingService.cancelBooking(String(req.params.id), user.id);
       res.status(200).json({ booking });
     } catch (error) {
       next(error);

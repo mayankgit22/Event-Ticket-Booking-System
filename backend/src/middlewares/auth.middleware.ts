@@ -3,6 +3,7 @@ import jwt, { JwtPayload } from 'jsonwebtoken';
 import { Role } from '@prisma/client';
 import { AppError } from '../errors/AppError';
 import { getJwtSecret } from '../config/env';
+import { AuthUserPayload } from '../types/express';
 
 interface TokenPayload extends JwtPayload {
   sub: string;
@@ -62,3 +63,10 @@ export function authorizeRoles(...allowedRoles: Role[]) {
 }
 
 export const requireAdmin = authorizeRoles(Role.ADMIN);
+
+export function getAuthenticatedUser(req: Request): AuthUserPayload {
+  if (!req.user) {
+    throw new AppError('Authentication required', 401);
+  }
+  return req.user;
+}
