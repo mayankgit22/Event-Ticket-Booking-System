@@ -35,10 +35,7 @@ export class EventService {
   }
 
   async updateEvent(id: string, input: UpdateEventInput): Promise<Event> {
-    const existingEvent = await this.eventRepository.findById(id);
-    if (!existingEvent) {
-      throw new AppError('Event not found', 404);
-    }
+    const existingEvent = await this.getEventById(id);
 
     if (input.eventCode && input.eventCode !== existingEvent.eventCode) {
       const codeOwner = await this.eventRepository.findByEventCode(input.eventCode);
@@ -51,10 +48,7 @@ export class EventService {
   }
 
   async deleteEvent(id: string): Promise<void> {
-    const existingEvent = await this.eventRepository.findById(id);
-    if (!existingEvent) {
-      throw new AppError('Event not found', 404);
-    }
+    await this.getEventById(id);
     await this.eventRepository.delete(id);
   }
 }
