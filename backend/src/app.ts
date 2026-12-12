@@ -10,8 +10,12 @@ import { createBookingRouter } from './routes/booking.routes';
 export function createApp(): Express {
   const app = express();
 
+  const corsOrigin = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((origin) => origin.trim())
+    : '*';
+
   app.use(helmet());
-  app.use(cors());
+  app.use(cors({ origin: corsOrigin }));
   app.use(express.json());
 
   app.get('/health', (_req: Request, res: Response) => {
