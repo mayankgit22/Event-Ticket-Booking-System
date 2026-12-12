@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import jwt, { JwtPayload } from 'jsonwebtoken';
 import { Role } from '@prisma/client';
 import { AppError } from '../errors/AppError';
+import { getJwtSecret } from '../config/env';
 
 interface TokenPayload extends JwtPayload {
   sub: string;
@@ -22,14 +23,8 @@ export function authenticate(req: Request, _res: Response, next: NextFunction): 
     return;
   }
 
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    next(new AppError('JWT secret is not configured', 500));
-    return;
-  }
-
   try {
-    const decoded = jwt.verify(token, secret) as TokenPayload;
+    const decoded = jwt.verify(token, getJwtSecret()) as TokenPayload;
     if (!decoded.sub || !decoded.email || !decoded.role) {
       next(new AppError('Invalid authentication token', 401));
       return;
@@ -41,7 +36,11 @@ export function authenticate(req: Request, _res: Response, next: NextFunction): 
       role: decoded.role,
     };
     next();
-  } catch {
+  } catch (error) {
+    if (error instanceof AppError) {
+      next(error);
+      return;
+    }
     next(new AppError('Invalid or expired authentication token', 401));
   }
 }

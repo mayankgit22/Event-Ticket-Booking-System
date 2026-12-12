@@ -1,7 +1,8 @@
 import bcrypt from 'bcryptjs';
-import jwt, { SignOptions } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import { Role, User } from '@prisma/client';
 import { AppError } from '../errors/AppError';
+import { getJwtExpiresIn, getJwtSecret } from '../config/env';
 import { IUserRepository } from '../repositories/user.repository';
 import { LoginInput, RegisterInput } from '../validators/auth.validator';
 
@@ -65,13 +66,9 @@ export class AuthService {
   }
 
   private signToken(user: User): string {
-    const secret = process.env.JWT_SECRET;
-    if (!secret) {
-      throw new AppError('JWT secret is not configured', 500);
-    }
-
-    const expiresIn = (process.env.JWT_EXPIRES_IN ?? '1d') as SignOptions['expiresIn'];
-    return jwt.sign({ sub: user.id, email: user.email, role: user.role }, secret, { expiresIn });
+    return jwt.sign({ sub: user.id, email: user.email, role: user.role }, getJwtSecret(), {
+      expiresIn: getJwtExpiresIn(),
+    });
   }
 
   private toPublicUser(user: User): PublicUser {
