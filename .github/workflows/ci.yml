@@ -44,11 +44,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate Prisma client
+        run: npx prisma generate
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Lint
         run: npm run lint
+
+      - name: Push Prisma schema to test database
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/event_booking_test?schema=public
+        run: npx prisma db push
 
       - name: Run tests
         env:
