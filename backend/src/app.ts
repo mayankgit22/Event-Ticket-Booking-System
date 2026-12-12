@@ -5,6 +5,7 @@ import { errorHandler } from './middlewares/errorHandler';
 import { AppError } from './errors/AppError';
 import { createAuthRouter } from './routes/auth.routes';
 import { createEventRouter } from './routes/event.routes';
+import { createBookingRouter } from './routes/booking.routes';
 
 export function createApp(): Express {
   const app = express();
@@ -19,6 +20,7 @@ export function createApp(): Express {
 
   app.use('/api/auth', createAuthRouter());
   app.use('/api/events', createEventRouter());
+  app.use('/api/bookings', createBookingRouter());
 
   app.use((_req: Request, _res: Response, next) => {
     next(new AppError('Route not found', 404));
