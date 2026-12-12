@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { errorHandler } from './middlewares/errorHandler';
 import { AppError } from './errors/AppError';
 import { createAuthRouter } from './routes/auth.routes';
+import { createEventRouter } from './routes/event.routes';
 
 export function createApp(): Express {
   const app = express();
@@ -17,6 +18,7 @@ export function createApp(): Express {
   });
 
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/events', createEventRouter());
 
   app.use((_req: Request, _res: Response, next) => {
     next(new AppError('Route not found', 404));

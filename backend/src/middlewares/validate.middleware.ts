@@ -11,3 +11,14 @@ export function validateBody<T>(schema: ZodSchema<T>) {
     }
   };
 }
+
+export function validateQuery<T>(schema: ZodSchema<T>) {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    try {
+      res.locals.validatedQuery = schema.parse(req.query);
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}
