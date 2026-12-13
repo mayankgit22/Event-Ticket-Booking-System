@@ -343,30 +343,30 @@ export function AdminPanelPage() {
       </form>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">Manage Upcoming Events</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Manage Upcoming Events</h2>
 
         {isLoading ? (
-          <div className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+          <div className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900" />
         ) : events.length === 0 ? (
-          <p className="text-sm text-slate-500">No upcoming events found.</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">No upcoming events found.</p>
         ) : (
           <div className="space-y-3">
             {events.map((event) => (
               <div
                 key={event.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700">
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       {event.eventCode}
                     </span>
-                    <span className="text-xs font-medium text-indigo-600">{event.category}</span>
+                    <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400">{event.category}</span>
                   </div>
-                  <h3 className="mt-1 font-semibold text-slate-900">{event.name}</h3>
-                  <p className="text-sm text-slate-600">
+                  <h3 className="mt-1 font-semibold text-slate-900 dark:text-white">{event.name}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">
                     {event.venue} • ${event.ticketPrice.toFixed(2)} •{' '}
-                    <strong>{event.seatsAvailable}</strong> seats left
+                    <strong className="text-slate-900 dark:text-slate-200">{event.seatsAvailable}</strong> seats left
                   </p>
                 </div>
 
@@ -381,7 +381,7 @@ export function AdminPanelPage() {
                     onChange={(e) =>
                       setSeatInputs((prev) => ({ ...prev, [event.id]: e.target.value }))
                     }
-                    className="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                    className="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   <button
                     type="button"
@@ -393,14 +393,14 @@ export function AdminPanelPage() {
                   <button
                     type="button"
                     onClick={() => handleEditClick(event)}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDelete(event)}
-                    className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
+                    className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40"
                   >
                     Delete
                   </button>
