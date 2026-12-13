@@ -42,9 +42,9 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Create account</h1>
-      <p className="mt-1 text-sm text-slate-600">Join EventPass to book tickets in seconds.</p>
+    <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Create account</h1>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Join EventPass to book tickets in seconds.</p>
 
       {error && (
         <div

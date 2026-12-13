@@ -48,14 +48,14 @@ export function BookingModal({ event, onClose, onSuccess }: BookingModalProps) {
       aria-labelledby="booking-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs font-medium text-indigo-600">{event.eventCode}</p>
-            <h2 id="booking-modal-title" className="mt-1 text-xl font-bold text-slate-900">
+            <p className="font-mono text-xs font-medium text-indigo-600 dark:text-indigo-400">{event.eventCode}</p>
+            <h2 id="booking-modal-title" className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
               Book Tickets
             </h2>
-            <p className="mt-0.5 text-sm text-slate-600">{event.name}</p>
+            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{event.name}</p>
           </div>
           <button
             type="button"
@@ -93,12 +93,12 @@ export function BookingModal({ event, onClose, onSuccess }: BookingModalProps) {
             />
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-4 text-sm">
-            <div className="flex justify-between text-slate-600">
+          <div className="rounded-xl bg-slate-50 p-4 text-sm dark:bg-slate-800">
+            <div className="flex justify-between text-slate-600 dark:text-slate-300">
               <span>Price per ticket</span>
               <span>${event.ticketPrice.toFixed(2)}</span>
             </div>
-            <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
+            <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:text-white">
               <span>Total</span>
               <span>${totalPrice.toFixed(2)}</span>
             </div>

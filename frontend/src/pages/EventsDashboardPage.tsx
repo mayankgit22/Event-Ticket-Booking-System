@@ -77,8 +77,8 @@ export function EventsDashboardPage() {
   return (
     <div className="space-y-6">
       <section>
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Upcoming Events</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">Upcoming Events</h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Browse upcoming concerts, conferences, and workshops and reserve your seats.
         </p>
       </section>

@@ -6,6 +6,7 @@ import { EventCard } from '../components/EventCard';
 import { Navbar } from '../components/Navbar';
 import { TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../api/client';
 import { AuthProvider } from '../context/AuthContext';
+import { ThemeProvider } from '../context/ThemeContext';
 import { EventsDashboardPage } from '../pages/EventsDashboardPage';
 import { MyBookingsPage } from '../pages/MyBookingsPage';
 import * as eventsApi from '../api/events.api';
@@ -221,9 +222,11 @@ describe('Event Ticket Booking Frontend Tests', () => {
 
       render(
         <MemoryRouter>
-          <AuthProvider>
-            <Navbar />
-          </AuthProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <Navbar />
+            </AuthProvider>
+          </ThemeProvider>
         </MemoryRouter>,
       );
 
@@ -240,13 +243,36 @@ describe('Event Ticket Booking Frontend Tests', () => {
 
       render(
         <MemoryRouter>
-          <AuthProvider>
-            <Navbar />
-          </AuthProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <Navbar />
+            </AuthProvider>
+          </ThemeProvider>
         </MemoryRouter>,
       );
 
       expect(screen.getByRole('link', { name: /admin panel/i })).toBeInTheDocument();
+    });
+
+    it('toggles between light and dark mode', async () => {
+      const user = userEvent.setup();
+      document.documentElement.classList.remove('dark');
+
+      render(
+        <MemoryRouter>
+          <ThemeProvider>
+            <AuthProvider>
+              <Navbar />
+            </AuthProvider>
+          </ThemeProvider>
+        </MemoryRouter>,
+      );
+
+      const toggleBtn = screen.getByRole('button', { name: /switch to dark mode/i });
+      await user.click(toggleBtn);
+
+      expect(document.documentElement.classList.contains('dark')).toBe(true);
+      expect(screen.getByRole('button', { name: /switch to light mode/i })).toBeInTheDocument();
     });
   });
 });

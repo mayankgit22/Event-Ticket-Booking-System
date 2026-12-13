@@ -37,9 +37,9 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
-      <p className="mt-1 text-sm text-slate-600">Access your bookings and reserve event tickets.</p>
+    <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Sign in</h1>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Access your bookings and reserve event tickets.</p>
 
       {error && (
         <div
