@@ -8,8 +8,9 @@ Developed using strict **Red-Green-Refactor Test-Driven Development (TDD)**, **S
 
 ## Live Demo
 
-- **Frontend (Vercel):** _`<ADD_FRONTEND_URL_HERE>`_
-- **Backend API (Render / Railway):** _`<ADD_BACKEND_URL_HERE>`_
+- **Frontend (Vercel):** https://event-ticket-booking-system-tau-nine.vercel.app/
+- **Backend API (Render):** https://event-ticket-booking-system-z626.onrender.com
+- **Demo Admin Credentials:** `admin@eventbooking.local` / `Admin@12345`
 
 ---
 
@@ -23,6 +24,7 @@ Developed using strict **Red-Green-Refactor Test-Driven Development (TDD)**, **S
   - Prevents booking past events, non-integer/non-positive quantities, or exceeding `seatsAvailable`.
   - View personal bookings (`My Bookings`) with event details and status badges (`CONFIRMED` / `CANCELLED`).
   - Cancel `CONFIRMED` bookings before the event starts and atomically restore seats.
+- **Responsive UI & Theme Toggle:** Tailwind CSS SPA with persistent Light/Dark mode toggle and custom SVG favicon.
 - **CI Pipeline:** GitHub Actions workflow running backend typecheck, ESLint, Jest integration tests (with a PostgreSQL 16 service container), and frontend production build.
 
 ---
@@ -163,7 +165,7 @@ npm run build
 ### Frontend Component & UI Tests (`npm test`)
 
 - **Test Files:** `1 passed, 1 total` (`src/test/app.test.tsx`)
-- **Tests:** `7 passed, 7 total` (Vitest + React Testing Library)
+- **Tests:** `8 passed, 8 total` (Vitest + React Testing Library)
 - **Production Build:** `tsc -b && vite build` passed with zero errors.
 
 ---
@@ -198,4 +200,4 @@ npm run build
 - **Frontend Scaffolding & Testing:** Scaffolded the React + TypeScript + Tailwind CSS SPA (`AuthContext`, Axios JWT interceptor, Events Dashboard, Search/Filter bar, Booking Modal, My Bookings, Admin Panel) and Vitest + React Testing Library tests.
 
 ### Personal Reflection
-_`<ADD_YOUR_PERSONAL_REFLECTION_HERE>`_
+Working in strict Red-Green-Refactor cycles with Antigravity kept every feature grounded in real PostgreSQL integration tests before writing implementation code. Reviewing each phase's diff and test output helped catch edge cases early—such as route ordering (`/search` before `/:id`), atomic `updateMany` guards for concurrent bookings/cancellations, TypeScript `dist/server.js` build paths for Render, and dark-mode contrast—while maintaining clean SOLID boundaries across the entire stack.
